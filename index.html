@@ -95,6 +95,7 @@
   .fact small { color: var(--muted); font-size: 12.5px; line-height: 1.5; display: block }
   @media (max-width: 420px) { .facts { grid-template-columns: 1fr } }
 
+  .cmd { margin: 8px 0 0; padding: 10px 12px; background: var(--ink); border-radius: 10px; font: 500 12.5px/1.55 var(--mono); color: var(--text); overflow-x: auto; white-space: pre; user-select: all }
   .sub { margin: 4px 0 0; font: 700 17px var(--kh) }
   .prompts { display: grid; gap: 10px }
   .prompt { background: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--sky); border-radius: 16px; padding: 12px 14px; display: grid; gap: 8px }
@@ -157,6 +158,7 @@
   <nav aria-label="ពាក្យដែលអ្នក comment">
     <p class="kw-label">អ្នក comment ពាក្យណា? ចុចដើម្បីលោតទៅផ្នែកនោះ</p>
     <div class="kws">
+      <a class="kw" href="#voice"><b>Voice</b><small>MacBook · ពេញ</small></a>
       <a class="kw" href="#prompt"><b>PROMPT</b><small>វីដេអូទី ១០</small></a>
       <a class="kw" href="#sheet"><b>SHEET</b><small>វីដេអូទី ៩</small></a>
       <a class="kw" href="#lesson"><b>Lesson</b><small>វីដេអូទី ៨</small></a>
@@ -169,6 +171,36 @@
       <a class="kw" href="#ai"><b>AI</b><small>វីដេអូទី ១</small></a>
     </div>
   </nav>
+
+  <!-- VOICE — full guide -->
+  <section class="vid" id="voice">
+    <div class="vid-head"><span class="pill sun">Voice</span><span class="pill">MacBook</span><span class="count">ពេញលេញ · ៨ ជំហាន</span></div>
+    <h2>និយាយ ហើយអក្សរ<em>ខ្មែរ</em>លោតចេញភ្លាម លើ MacBook</h2>
+    <p>ចុច <code>Control + Option + Space</code> និយាយ រួចចុចម្ដងទៀត: អក្សរខ្មែរ (លាយពាក្យអង់គ្លេស) ចូលក្នុង Telegram, Messenger ឬកន្លែងណាក៏បាន។ ខាងក្រោមជារបៀប set up ពីដើមដល់ចប់ ប្រហែល ១៥ នាទី។ ចម្លង command នីមួយៗ ទៅដាក់ក្នុង <b>Terminal</b> (Spotlight ⌘Space → វាយ Terminal) ហើយចុច Enter។</p>
+    <ol class="steps">
+      <li class="step"><span class="n">1</span><div><b>ដំឡើង Homebrew</b><span>បើកមានរួចហើយ រំលងជំហាននេះ។ វានឹងសួរ password របស់ Mac (វាយហើយមិនឃើញអក្សរ ជារឿងធម្មតា)។ ចប់ហើយ ធ្វើតាមបន្ទាត់ <b>Next steps</b> ដែលវាបង្ហាញ។</span>
+<div class="cmd">/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</div></div></li>
+      <li class="step"><span class="n">2</span><div><b>ដំឡើង ffmpeg និង Hammerspoon</b><span>ffmpeg ថតសំឡេងពី mic។ Hammerspoon ចាំស្ដាប់ប៊ូតុង Control + Option + Space។</span>
+<div class="cmd">brew install ffmpeg &amp;&amp; brew install --cask hammerspoon</div></div></li>
+      <li class="step"><span class="n">3</span><div><b>ទាញយក script</b><span>បង្កើត folder <code>khmer-dictate</code> ហើយទាញយក file ៣ ចូល។</span>
+<div class="cmd">mkdir -p ~/khmer-dictate &amp;&amp; cd ~/khmer-dictate &amp;&amp; for f in kd.py init.lua glossary.txt; do curl -fsSLO https://d-sophorn.github.io/sophorn-ai/voice/$f; done</div></div></li>
+      <li class="step"><span class="n">4</span><div><b>យក Gemini API key (ឥតគិតថ្លៃ)</b><span>ចូល <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> Sign in ដោយ Gmail ចុច <b>Create API key</b> ហើយ Copy។ រួចដាក់ key ក្នុង command ខាងក្រោម ជំនួស <code>YOUR_KEY</code>។ កុំចែក key នេះឲ្យអ្នកណា។</span>
+<div class="cmd">mkdir -p ~/.config/gemini &amp;&amp; echo "YOUR_KEY" &gt; ~/.config/gemini/key</div></div></li>
+      <li class="step"><span class="n">5</span><div><b>ភ្ជាប់ script ទៅ Hammerspoon</b><span>បន្ថែមបន្ទាត់មួយ ឲ្យ Hammerspoon ដំណើរការ script រាល់ពេលបើក។</span>
+<div class="cmd">mkdir -p ~/.hammerspoon &amp;&amp; echo 'dofile(os.getenv("HOME") .. "/khmer-dictate/init.lua")' &gt;&gt; ~/.hammerspoon/init.lua</div></div></li>
+      <li class="step"><span class="n">6</span><div><b>បើក Hammerspoon ហើយឲ្យសិទ្ធិ</b><span>បើក Hammerspoon ពី Applications។ ចូល <b>System Settings → Privacy &amp; Security → Accessibility</b> ហើយបើក (ON) Hammerspoon (វាត្រូវការសិទ្ធិនេះ ដើម្បី paste អក្សរ)។ ចុចរូប 🔨 នៅរបារលើ → <b>Reload Config</b>។</span></div></li>
+      <li class="step"><span class="n">7</span><div><b>សាកលើកដំបូង</b><span>ចុច <code>Control + Option + Space</code> (ឮ «ទីង») ហើយ Mac សួរសិទ្ធិ <b>Microphone</b> ចុច <b>Allow</b>។ បើវាសួរដំឡើង Command Line Tools ក៏ចុច <b>Install</b> ដែរ។ ធ្វើរួច សាកម្ដងទៀត។</span></div></li>
+      <li class="step"><span class="n">8</span><div><b>ប្រើរាល់ថ្ងៃ</b><span>ចុចប្រអប់វាយសារ (Telegram, Messenger…) → <code>Control + Option + Space</code> → និយាយ → ចុច <code>Control + Option + Space</code> ម្ដងទៀត។ រង់ចាំ ២–៣ វិនាទី អក្សរលោតចូលខ្លួនឯង។</span></div></li>
+    </ol>
+    <h3 class="sub">គន្លឹះ</h3>
+    <ul class="tips">
+      <li>ពាក្យ ឬឈ្មោះ ដែលវាសរសេរខុសញឹកញាប់ ដាក់ក្នុង <code>~/khmer-dictate/glossary.txt</code> មួយបន្ទាត់មួយពាក្យ។</li>
+      <li>ពាក្យអង់គ្លេស (video, file, TikTok…) វាសរសេរជាអង់គ្លេស មិនបកប្រែ។</li>
+      <li>និយាយវែងក៏បាន: វាកាត់ជាដុំៗ ហើយបំប្លែងព្រមគ្នា។</li>
+      <li>បើអក្សរមិនចេញ មើល <code>~/khmer-dictate/kd.log</code>។ Mac Intel ចាស់: ffmpeg នៅ <code>/usr/local/bin</code> ដូច្នេះកែបន្ទាត់ <code>FFMPEG</code> ក្នុង <code>kd.py</code>។</li>
+      <li>Gemini free មានកំណត់ចំនួនដងក្នុងមួយថ្ងៃ: ប្រើធម្មតាគ្រប់គ្រាន់។</li>
+    </ul>
+  </section>
 
   <!-- VIDEO 10 — 2 of 5 -->
   <section class="vid" id="prompt">
