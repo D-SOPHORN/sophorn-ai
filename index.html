@@ -159,6 +159,7 @@
     <p class="kw-label">អ្នក comment ពាក្យណា? ចុចដើម្បីលោតទៅផ្នែកនោះ</p>
     <div class="kws">
       <a class="kw" href="#plan"><b>PLAN</b><small>content មួយខែ · ពេញ</small></a>
+      <a class="kw" href="#tool"><b>TOOL</b><small>Harness² ពី Google</small></a>
       <a class="kw" href="#meeting"><b>MEETING</b><small>វីដេអូទី ១១</small></a>
       <a class="kw" href="#voice"><b>Voice</b><small>MacBook · ពេញ</small></a>
       <a class="kw" href="#prompt"><b>PROMPT</b><small>វីដេអូទី ១០</small></a>
@@ -201,6 +202,26 @@ Then:
       <li>ការពិតក្នុង script (ចំនួន ឈ្មោះ ថ្ងៃខែ) ពិនិត្យខ្លួនឯងម្ដងទៀតមុនថត: AI អាចខុសបាន។</li>
       <li>ចុងខែ ផ្ញើ reel ៣ ដែលមាន views ច្រើនជាងគេ ទៅ AI ហើយប្រាប់វា <code>Plan next month like these.</code></li>
     </ul>
+  </section>
+
+  <!-- TOOL (s16 Harness²) — 2 of 5 -->
+  <section class="vid" id="tool">
+    <div class="vid-head"><span class="pill sun">TOOL</span><span class="pill">Harness²</span><span class="count">បង្ហាញ ២ ក្នុង ៥ ជំហាន</span></div>
+    <h2><em>Harness²</em> ពី Google: AI agent ឆ្លាតឡើងៗ រាល់ពេលប្រើ</h2>
+    <p>Harness² ជា tool open source ពី Google Research (license Apache-2.0)។ វាមិន train model ថ្មីទេ តែកែ «harness» ជុំវិញ agent: instruction (CLAUDE.md / AGENTS.md), memory, tool និង skill។ វាសាកធ្វើការងារមួយច្រើនដង ដោយប្ដូរ setup ផ្សេងៗ ប្រៀបធៀបលទ្ធផល ទុកតែមួយដែលល្អជាងគេ ហើយកត់មេរៀនទុកសម្រាប់លើកក្រោយ។ កំណែ community <b>harness2-cli</b> ប្រើបានជាមួយ <b>Claude Code</b> ឬ <b>Codex</b> លើ subscription ដែលបងមានស្រាប់។</p>
+    <ol class="steps">
+      <li class="step"><span class="n">1</span><div><b>មើល tool ដើម និងកំណែ community</b><span>Google ដើម: <a href="https://github.com/google-research/harness2" target="_blank" rel="noopener">github.com/google-research/harness2</a> (សម្រាប់ research, ប្រើ Vertex AI)។ កំណែសម្រាប់ប្រើលើ project ខ្លួនឯង: <a href="https://github.com/3ae3ae/harness2-cli" target="_blank" rel="noopener">github.com/3ae3ae/harness2-cli</a>។</span></div></li>
+      <li class="step"><span class="n">2</span><div><b>ដំឡើង</b><span>ត្រូវមាន Python 3.12 ឬ 3.13, git និង Claude Code (<code>claude</code>) ដែល login រួច។ រួចវាយក្នុង Terminal: <code>uv tool install git+https://github.com/3ae3ae/harness2-cli</code> (ឬ <code>pipx install git+https://github.com/3ae3ae/harness2-cli</code>)។</span></div></li>
+    </ol>
+    <div class="lock">
+      <div class="lock-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ជំហាន ៣–៥ ខ្ញុំផ្ញើតាម Telegram</div>
+      <ul>
+        <li><span class="n">3</span>រៀបចំ project: <code>harness2 init</code> និងសរសេរការងារសាកល្បង</li>
+        <li><span class="n">4</span>រត់ដោយកំណត់ចំនួន call ដើម្បីកុំឲ្យអស់ quota</li>
+        <li><span class="n">5</span>មើល diff ហើយ apply harness ថ្មីចូល CLAUDE.md និង skill</li>
+      </ul>
+      <a class="tg" href="https://t.me/dsophorn" target="_blank" rel="noopener">ចង់បានជំហានពេញ? Telegram <b>@dsophorn</b></a>
+    </div>
   </section>
 
   <!-- VIDEO 11 — 2 of 5 -->
