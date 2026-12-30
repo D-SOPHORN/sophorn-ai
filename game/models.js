@@ -25,7 +25,7 @@ const rubber = std('#0d0d10', { roughness: .85 }), chrome = std('#d9dde2', { rou
 function wheel(r = .27, w = .13) { const g = new T.Group(); g.add(M(new T.TorusGeometry(r - w * .42, w * .52, 14, 34), rubber, 0, 0, 0, 0, Math.PI / 2)); g.add(M(cyl(r * .62, r * .62, w * .8, 28), chrome, 0, 0, 0, 0, 0, Math.PI / 2)); for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; g.add(M(box(w * .95, r * .5, .05, .015), dark, 0, Math.cos(a) * r * .33, Math.sin(a) * r * .33, a)); } return g; }
 function person(shirt, hat, o = {}) { const g = new T.Group(), sk = std('#a56a45', { roughness: .7 }), sh = std(shirt, { roughness: .8 }), pt = std('#23283a', { roughness: .85 });
   g.add(M(new T.CapsuleGeometry(.17, .3, 6, 16), sh, 0, .34, 0, .12)); g.add(M(new T.SphereGeometry(.125, 22, 18), sk, 0, .74, -.03)); g.add(M(cyl(.05, .06, .1, 12), sk, 0, .62, -.01));
-  if (o.helmet) g.add(M(new T.SphereGeometry(.158, 24, 18, 0, 6.3, 0, 1.95), std(hat, { roughness: .18, metalness: .1 }), 0, .76, -.02, -.12)); else { g.add(M(new T.SphereGeometry(.14, 22, 16, 0, 6.3, 0, 1.6), std(hat, { roughness: .8 }), 0, .765, 0, .12)); g.add(M(box(.2, .02, .16, .01), std(hat), 0, .79, -.17)); }
+  if (o.helmet) g.add(M(new T.SphereGeometry(.158, 24, 18, 0, 6.3, 0, 1.95), std(hat, { roughness: .18, metalness: .1 }), 0, .76, -.02, -.12)); else { g.add(M(new T.SphereGeometry(.14, 22, 16, 0, 6.3, 0, 1.6), std(hat, { roughness: .8 }), 0, .765, 0, .12)); if (!o.guest) g.add(M(box(.2, .02, .16, .01), std(hat), 0, .79, -.17)); }
   for (const s of [-1, 1]) { g.add(M(new T.CapsuleGeometry(.055, .3, 4, 10), sh, s * .2, .42, -.14, 1.05, 0, s * .22)); g.add(M(new T.CapsuleGeometry(.045, .18, 4, 10), sk, s * .21, .33, -.37, 1.35)); g.add(M(new T.CapsuleGeometry(.075, .32, 4, 10), pt, s * .11, .08, -.18, 1.35)); g.add(M(new T.CapsuleGeometry(.06, .3, 4, 10), pt, s * .11, -.12, -.37, .15)); } return g; }
 
 export function tuktuk() {
@@ -38,7 +38,10 @@ export function tuktuk() {
   for (const s of [-1, 1]) { body.add(M(cyl(.028, .028, .86, 12), chrome, s * .6, 1.38, -1.0, .1)); body.add(M(cyl(.026, .026, .78, 12), chrome, s * .62, 1.3, .2)); body.add(M(box(.07, .9, .1, .02), cloth, s * .61, 1.28, 1.3, -.02)); body.add(M(cyl(.018, .018, 1.1, 10), chrome, s * .64, .98, .75, Math.PI / 2)); body.add(M(cyl(.012, .012, .28, 8), chrome, s * .7, 1.22, -1.02, 0, 0, s * 1.1)); body.add(M(box(.05, .15, .1, .02), dark, s * .82, 1.27, -1.02)); }
   body.add(M(box(1.18, .66, .02, .01), glass, 0, 1.38, -1.03, .1)); body.add(M(box(1.24, .05, .05, .02), dark, 0, 1.05, -1.06));
   // back: fabric, window, name board, lights, plate
-  const back = canvas(1024, 512, (c, w, h) => { c.fillStyle = '#12131a'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffc21a'; c.font = '900 150px Inter, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('D-SOPHORN', w / 2, h * .36, w * .9); c.fillStyle = '#fff'; c.font = '700 112px "Kantumruy Pro", sans-serif'; c.fillText('រ៉ឺម៉ក ភ្នំពេញ', w / 2, h * .74); });
+  const drawBack = name => (c, w, h) => { c.fillStyle = '#12131a'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffc21a'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    let px = /[\u1780-\u17ff]/.test(name) ? 128 : 150; const font = () => { c.font = `900 ${px}px Inter, "Kantumruy Pro", Arial`; }; font(); const tw = c.measureText(name).width; if (tw > w * .9) { px = Math.max(60, px * w * .9 / tw); font(); }
+    c.fillText(name, w / 2, h * .36, w * .9); c.fillStyle = '#fff'; c.font = '700 112px "Kantumruy Pro", sans-serif'; c.fillText('រ៉ឺម៉ក ភ្នំពេញ', w / 2, h * .74); };
+  const back = canvas(1024, 512, drawBack('D-SOPHORN')), setName = s => { const i = back.image; drawBack(s)(i.getContext('2d'), i.width, i.height); back.needsUpdate = true; };
   body.add(M(box(1.22, .26, .04, .015), cloth, 0, 1.66, 1.345)); body.add(M(box(1.24, .42, .05, .015), cloth, 0, 1.13, 1.375)); body.add(M(box(1.04, .22, .02, .01), glass, 0, 1.44, 1.35));
   const bm = new T.Mesh(new T.PlaneGeometry(1.1, .4), new T.MeshStandardMaterial({ map: back, roughness: .6, emissive: '#fff', emissiveMap: back, emissiveIntensity: .55 })); bm.position.set(0, 1.13, 1.41); body.add(bm);
   const tail = glow('#ff1a12', 5), amber = glow('#ff8a14', 3); for (const s of [-1, 1]) { body.add(M(box(.09, .2, .05, .02), tail, s * .57, .7, 1.45)); body.add(M(box(.09, .07, .05, .02), amber, s * .57, .55, 1.45)); const h = halo('#ff2a18', .75, 1, .38); h.position.set(s * .57, .7, 1.52); body.add(h); }
@@ -52,7 +55,32 @@ export function tuktuk() {
   const fl = canvas(300, 200, (c) => { c.fillStyle = '#032ea1'; c.fillRect(0, 0, 300, 200); c.fillStyle = '#e00025'; c.fillRect(0, 50, 300, 100); c.fillStyle = '#fff'; c.fillRect(95, 118, 110, 12); c.fillRect(105, 104, 90, 14); for (const [x, h] of [[112, 34], [150, 52], [188, 34]]) { c.beginPath(); c.moveTo(x - 13, 106); c.quadraticCurveTo(x - 12, 106 - h * .6, x, 106 - h); c.quadraticCurveTo(x + 12, 106 - h * .6, x + 13, 106); c.fill(); } });
   const fg = new T.PlaneGeometry(.62, .4, 14, 4); fg.translate(.31, 0, 0); const flag = new T.Mesh(fg, new T.MeshStandardMaterial({ map: fl, side: T.DoubleSide, roughness: .8, emissive: '#fff', emissiveMap: fl, emissiveIntensity: .18 })); flag.position.set(.62, 2.42, 1.3); flag.rotation.y = -Math.PI / 2 + .25; flag.castShadow = true; body.add(flag, M(cyl(.012, .012, .8, 8), chrome, .62, 2.26, 1.3));
   const w = [wheel(.25, .12), wheel(.25, .13), wheel(.25, .13)]; w[0].position.set(0, .25, -1.12); w[1].position.set(-.56, .25, .92); w[2].position.set(.56, .25, .92); g.add(...w); body.add(M(box(.2, .06, .62, .03), dark, 0, .55, -1.14));
-  g.add(under(2.3, 4)); g.userData = { body, wheels: w, flag, fg, base: fg.attributes.position.array.slice() }; return g;
+  g.add(under(2.3, 4)); g.userData = { body, setName, wheels: w, flag, fg, base: fg.attributes.position.array.slice() }; return g;
+}
+// passengers: each one has a standing body (waves at the kerb, faces -z) and a sitting body (rides on the back seat)
+export function guests() {
+  return [['#e94f37', '#23283a', 0], ['#f2b705', '#7a1fa0', 1], ['#f6f7eb', '#2c4f8f', 0], ['#44bba4', '#5a2036', 1]].map(([shirt, low, skirt]) => {
+    const stand = new T.Group(), sk = std('#a56a45', { roughness: .7 }), sh = std(shirt, { roughness: .8 }), pt = std(low, { roughness: .85 }), hair = '#17110e', hr = std(hair, { roughness: .8 });
+    for (const s of [-1, 1]) stand.add(M(new T.CapsuleGeometry(.072, .62, 4, 12), skirt ? sk : pt, s * .1, .42, 0), M(box(.12, .07, .26, .03), dark, s * .1, .04, -.04));
+    if (skirt) stand.add(M(cyl(.17, .27, .52, 20), pt, 0, .68, 0));
+    stand.add(M(new T.CapsuleGeometry(.17, .34, 6, 16), sh, 0, 1.09, 0), M(cyl(.05, .06, .12, 12), sk, 0, 1.44, 0), M(new T.SphereGeometry(.125, 22, 18), sk, 0, 1.58, -.01), M(new T.SphereGeometry(.14, 22, 16, 0, 6.3, 0, 1.6), hr, 0, 1.6, .015, .25));
+    if (skirt) stand.add(M(new T.CapsuleGeometry(.09, .2, 4, 12), hr, 0, 1.46, .1));
+    stand.add(M(new T.CapsuleGeometry(.05, .5, 4, 10), sh, -.23, 1.08, 0, 0, 0, -.12));
+    const arm = new T.Group(); arm.position.set(.19, 1.3, 0); arm.add(M(new T.CapsuleGeometry(.052, .22, 4, 10), sh, 0, .14, 0), M(new T.CapsuleGeometry(.043, .26, 4, 10), sk, 0, .4, 0)); stand.add(arm);
+    const mark = M(new T.ConeGeometry(.2, .36, 4), glow('#ffc21a', 2.2), 0, 2.25, 0, Math.PI); stand.add(mark);
+    return { stand, arm, mark, sit: person(shirt, hair, { guest: 1 }) };
+  });
+}
+export function zone() { // ring of light on the road: drive through it to pick up or drop off
+  const fade = canvas(8, 128, (c) => { const g = c.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, '#000'); g.addColorStop(1, '#fff'); c.fillStyle = g; c.fillRect(0, 0, 8, 128); });
+  const o = { transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, fog: false }, a = new T.MeshBasicMaterial({ ...o, map: fade, opacity: .7 }), b = new T.MeshBasicMaterial({ ...o, opacity: .9 });
+  const g = new T.Group(); g.add(M(new T.CylinderGeometry(1.5, 1.5, 1.7, 40, 1, true), a, 0, .88, 0), M(new T.TorusGeometry(1.5, .06, 8, 48), b, 0, .07, 0, Math.PI / 2));
+  g.userData.color = c => { a.color.set(c); b.color.set(c); }; return g;
+}
+export function stopSign() { // destination board, facing the player
+  const draw = s => (c, w, h) => { c.fillStyle = '#0c7d4d'; c.fillRect(0, 0, w, h); c.strokeStyle = '#fff'; c.lineWidth = 10; c.strokeRect(14, 14, w - 28, h - 28); c.fillStyle = '#fff'; c.font = '700 130px "Kantumruy Pro"'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, w / 2, h / 2 + 6, w * .88); };
+  const t = canvas(1024, 256, draw('')), g = new T.Group(), p = new T.Mesh(new T.PlaneGeometry(2.6, .65), new T.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: '#fff', emissiveIntensity: 1, roughness: .5 })); p.position.set(0, 3, .05);
+  g.add(p, M(box(2.7, .75, .06, .02), dark, 0, 3, 0), M(cyl(.045, .045, 3, 10), chrome, 0, 1.5, -.06)); g.userData.setText = s => { const i = t.image; draw(s)(i.getContext('2d'), i.width, i.height); t.needsUpdate = true; }; return g;
 }
 export function moto(c, h) { const g = new T.Group(), p = std(c, { roughness: .25, metalness: .2 }); const a = wheel(.29, .09), b = wheel(.29, .1); a.position.set(0, .29, -.62); b.position.set(0, .29, .62); g.add(a, b, M(profile([[-.52, .5], [-.62, .95, -.42, 1.0], [-.3, .62], [.1, .58], [.2, .8], [.86, .9], [.92, .78], [.45, .46], [-.3, .36]], .24, .05), p), M(box(.24, .1, .72, .05), std('#15151a', { roughness: .7 }), 0, .86, .32), M(cyl(.014, .014, .66, 8), chrome, 0, 1.06, -.46, 0, 0, Math.PI / 2), M(box(.16, .07, .04, .02), glow('#ff1a12', 5), 0, .76, .92)); const r = person(pick(['#e94f37', '#f6f7eb', '#3f88c5', '#44bba4', '#e7bb41', '#7d5ba6']), h, { helmet: 1 }); r.position.set(0, .92, .16); g.add(r); const t = halo('#ff2a18', .9, 1.2, .5); t.position.set(0, .76, .98); g.add(t, under(1.1, 2.3)); g.userData.wheels = [a, b]; return g; }
 export function car(c, on = false) { const g = new T.Group(), p = new T.MeshPhysicalMaterial({ color: c, roughness: .3, metalness: .35, clearcoat: 1, clearcoatRoughness: .08 }); g.add(M(profile([[-2.2, .36], [-2.3, .62, -2.14, .74], [-1.3, .92, -1.05, .96], [1.75, 1.02], [2.15, 1.0, 2.2, .8], [2.22, .36], [-2.0, .28]], 1.8, .09), p), M(profile([[-1.1, .94], [-.5, 1.46, -.1, 1.5], [.7, 1.54, 1.15, 1.44], [1.85, 1.0]], 1.56, .1), glass), M(profile([[-.42, 1.46], [.1, 1.56, .95, 1.5], [.9, 1.44], [-.3, 1.42]], 1.4, .05), p)); const W = [];
